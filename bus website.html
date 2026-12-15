@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexBus - Online Bus Booking</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fc;color:#142746}
+header{background:#102342;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:white}
+.logo span{color:#48a0ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#48a0ff}
+.hero{background:linear-gradient(120deg,#102342ed,#1355a5c9),url('https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=1600') center/cover;color:white;padding:100px 8%;text-align:center}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero p{font-size:18px;color:#dce8fa;margin-bottom:25px}
+button{border:0;background:#2878ed;color:white;padding:12px 20px;border-radius:6px;cursor:pointer;font-weight:bold}
+button:hover{background:#145fc8}
+input,select{width:100%;padding:13px;border:1px solid #d7dfeb;border-radius:6px;margin:8px 0;font-size:15px}
+section{padding:55px 7%}
+h2{margin-bottom:22px;text-align:center}
+.search{background:white;border-radius:12px;padding:25px;max-width:1100px;margin:-30px auto 0;position:relative;box-shadow:0 8px 25px #0002}
+.search-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+.bus{background:white;padding:22px;margin:15px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 3px 15px #0000000b}
+.bus h3{margin-bottom:8px}
+.bus p{color:#68778c;font-size:14px;margin:5px 0}
+.price{font-size:22px;color:#2878ed;font-weight:bold}
+.card{background:white;border-radius:10px;padding:25px;margin:15px auto;max-width:850px;box-shadow:0 3px 15px #0001}
+.seats{display:grid;grid-template-columns:repeat(4,48px);gap:12px;justify-content:center;margin:25px}
+.seat{padding:13px 5px;background:#e3efff;color:#102342;border:1px solid #9db9dc}
+.seat.selected{background:#2878ed;color:white}
+.seat.booked{background:#cbd1da;color:#777;cursor:not-allowed}
+.form{max-width:500px;margin:auto}
+.form button{width:100%;margin-top:10px}
+#results,#seatArea,#adminArea,#ticketArea{margin-top:25px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat{background:#102342;color:white;padding:20px;border-radius:9px;text-align:center}
+.stat h3{font-size:28px;color:#64aaff;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:white;min-width:650px}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#e5effc}
+.table-wrap{overflow-x:auto;margin-top:20px}
+footer{background:#102342;color:white;text-align:center;padding:30px}
+.message{text-align:center;color:#2878ed;margin:12px}
+@media(max-width:700px){
+.hero h1{font-size:34px}
+.search-grid{grid-template-columns:1fr 1fr}
+.bus{display:block}
+.bus button{margin-top:12px}
+.stats{grid-template-columns:1fr}
+header{justify-content:center}
+}
+@media(max-width:420px){
+.search-grid{grid-template-columns:1fr}
+.seats{grid-template-columns:repeat(4,42px);gap:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NEX<span>BUS</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#booking">Book Tickets</a>
+<a href="#myticket">My Tickets</a>
+<a href="#admin">Admin</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Your Journey Starts Here</h1>
+<p>Book your bus tickets easily, safely and comfortably.</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now →</button>
+</div>
+
+<section id="booking">
+<div class="search">
+<h2>Search Your Bus</h2>
+<form id="searchForm">
+<div class="search-grid">
+<div>
+<label>From</label>
+<input id="from" value="Erode" required>
+</div>
+<div>
+<label>To</label>
+<input id="to" value="Chennai" required>
+</div>
+<div>
+<label>Journey Date</label>
+<input type="date" id="date" required>
+</div>
+<button>Search Buses</button>
+</div>
+</form>
+</div>
+<div id="results"></div>
+<div id="seatArea"></div>
+</section>
+
+<section id="myticket">
+<h2>My Booking</h2>
+<div class="card form">
+<input id="pnrSearch" placeholder="Enter your PNR">
+<button onclick="findTicket()">Find My Ticket</button>
+<div id="ticketArea"></div>
+</div>
+</section>
+
+<section id="admin">
+<h2>Admin Dashboard</h2>
+<div class="card form" id="loginBox">
+<h3>Administrator Login</h3>
+<input id="adminUser" placeholder="Username">
+<input id="adminPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage" class="message"></p>
+<p style="font-size:13px;margin-top:10px">Demo login: admin / NexBus@123</p>
+</div>
+
+<div id="adminArea" class="hidden">
+<div class="stats">
+<div class="stat">Total Buses<h3 id="busCount">0</h3></div>
+<div class="stat">Total Bookings<h3 id="bookingCount">0</h3></div>
+<div class="stat">Demo Revenue<h3 id="revenue">₹0</h3></div>
+</div>
+
+<div class="card">
+<h3>Add New Bus</h3>
+<input id="newBusName" placeholder="Bus Name">
+<input id="newBusFrom" placeholder="From">
+<input id="newBusTo" placeholder="To">
+<input id="newBusDate" type="date">
+<input id="newBusTime" type="time">
+<input id="newBusPrice" type="number" placeholder="Ticket Price">
+<input id="newBusSeats" type="number" placeholder="Total Seats" value="30">
+<button onclick="addBus()">Add Bus</button>
+<p id="addMessage" class="message"></p>
+</div>
+
+<div class="card">
+<h3>All Bookings</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>PNR</th><th>Passenger</th><th>Route</th><th>Seats</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="bookingTable"></tbody>
+</table>
+</div>
+</div>
+<button onclick="logout()">Logout</button>
+</div>
+</section>
+
+<footer>
+<h2>NEXBUS</h2>
+<p>Travel comfortably. Arrive confidently.</p>
+<p>© 2026 NexBus. All Rights Reserved.</p>
+</footer>
+
+<script>
+// DEMO DATA
+let buses=[
+{id:1,name:"NexBus Express",from:"Erode",to:"Chennai",date:"",time:"21:00",price:850,seats:30,booked:[]},
+{id:2,name:"NexBus Premium",from:"Erode",to:"Coimbatore",date:"",time:"09:00",price:350,seats:40,booked:[]},
+{id:3,name:"NexBus Sleeper",from:"Coimbatore",to:"Bengaluru",date:"",time:"22:00",price:950,seats:30,booked:[]},
+{id:4,name:"NexBus Travels",from:"Chennai",to:"Erode",date:"",time:"20:00",price:850,seats:30,booked:[]}
+];
+
+let bookings=[];
+let selectedBus=null;
+let selectedSeats=[];
+let adminLoggedIn=false;
+
+const today=new Date();
+const dateString=[
+today.getFullYear(),
+String(today.getMonth()+1).padStart(2,"0"),
+String(today.getDate()).padStart(2,"0")
+].join("-");
+
+document.getElementById("date").min=dateString;
+document.getElementById("date").value=dateString;
+document.getElementById("newBusDate").min=dateString;
+
+// STORAGE
+function save(){
+localStorage.setItem("nexbus_buses",JSON.stringify(buses));
+localStorage.setItem("nexbus_bookings",JSON.stringify(bookings));
+}
+
+try{
+const storedBuses=localStorage.getItem("nexbus_buses");
+const storedBookings=localStorage.getItem("nexbus_bookings");
+if(storedBuses)buses=JSON.parse(storedBuses);
+if(storedBookings)bookings=JSON.parse(storedBookings);
+}catch(e){
+alert("Could not load saved data.");
+}
+
+// SEARCH
+document.getElementById("searchForm").addEventListener("submit",function(e){
+e.preventDefault();
+searchBuses();
+});
+
+function searchBuses(){
+let from=document.getElementById("from").value.trim().toLowerCase();
+let to=document.getElementById("to").value.trim().toLowerCase();
+let date=document.getElementById("date").value;
+
+let results=document.getElementById("results");
+document.getElementById("seatArea").innerHTML="";
+selectedBus=null;
+selectedSeats=[];
+
+if(!from||!to||!date||from===to){
+results.innerHTML="<p class='message'>Enter two different cities and a valid date.</p>";
+return;
+}
+
+let found=buses.filter(b=>
+b.from.toLowerCase()===from &&
+b.to.toLowerCase()===to &&
+(!b.date||b.date===date)
+);
+
+if(!found.length){
+results.innerHTML="<p class='message'>No buses found. Try another route or date.</p>";
+return;
+}
+
+results.innerHTML="<h2>Available Buses</h2>";
+
+found.forEach(bus=>{
+let available=bus.seats-bus.booked.length;
+let div=document.createElement("div");
+div.className="bus";
+
+let info=document.createElement("div");
+info.innerHTML="<h3></h3><p></p><p></p>";
+info.children[0].textContent=bus.name;
+info.children[1].textContent=bus.from+" → "+bus.to;
+info.children[2].textContent=bus.time+" | "+available+" seats available";
+
+let price=document.createElement("div");
+price.className="price";
+price.textContent="₹"+bus.price;
+
+let button=document.createElement("button");
+button.textContent="Select Seats";
+button.disabled=available===0;
+button.addEventListener("click",()=>showSeats(bus.id));
+
+div.append(info,price,button);
+results.appendChild(div);
+});
+}
+
+// SEAT SELECTION
+function showSeats(id){
+selectedBus=buses.find(b=>b.id===id);
+selectedSeats=[];
+
+let area=document.getElementById("seatArea");
+area.innerHTML=`
+<div class="card">
+<h2>Select Your Seats</h2>
+<p style="text-align:center">Blue = Available | Green = Selected | Grey = Booked</p>
+<div class="seats" id="seatGrid"></div>
+<h3 id="total" style="text-align:center">Total: ₹0</h3>
+<div class="form">
+<input id="passName" placeholder="Passenger Name" required>
+<input id="passEmail" type="email" placeholder="Email Address" required>
+<input id="passPhone" placeholder="Mobile Number" required>
+<button onclick="bookTicket()">Confirm Demo Booking</button>
+<p id="bookMessage" class="message"></p>
+</div>
+</div>`;
+
+let grid=document.getElementById("seatGrid");
+
+for(let i=1;i<=selectedBus.seats;i++){
+let btn=document.createElement("button");
+btn.className="seat";
+btn.textContent=i;
+
+if(selectedBus.booked.includes(i)){
+btn.classList.add("booked");
+btn.disabled=true;
+}
+
+btn.onclick=function(){
+if(selectedSeats.includes(i)){
+selectedSeats=selectedSeats.filter(s=>s!==i);
+btn.classList.remove("selected");
+}else{
+if(selectedSeats.length>=6){
+alert("Maximum 6 seats per booking.");
+return;
+}
+selectedSeats.push(i);
+btn.classList.add("selected");
+}
+document.getElementById("total").textContent=
+"Total: ₹"+(selectedSeats.length*selectedBus.price);
+};
+
+grid.appendChild(btn);
+}
+area.scrollIntoView({behavior:"smooth"});
+}
+
+// BOOK TICKET
+function bookTicket(){
+let name=document.getElementById("passName").value.trim();
+let email=document.getElementById("passEmail").value.trim();
+let phone=document.getElementById("passPhone").value.trim();
+
+if(!selectedSeats.length){
+alert("Please select seats.");
+return;
+}
+
+if(name.length<2||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||! /^[0-9+()\-\s]{7,20}$/.test(phone)){
+alert("Enter valid passenger details.");
+return;
+}
+
+if(selectedSeats.some(s=>selectedBus.booked.includes(s))){
+alert("A selected seat is no longer available.");
+searchBuses();
+return;
+}
+
+let pnr="NEX"+Math.random().toString(36).substring(2,9).toUpperCase();
+
+let booking={
+pnr,
+name,
+email,
+phone,
+bus:selectedBus.name,
+from:selectedBus.from,
+to:selectedBus.to,
+date:selectedBus.date||document.getElementById("date").value,
+seats:[...selectedSeats],
+amount:selectedSeats.length*selectedBus.price,
+status:"CONFIRMED"
+};
+
+selectedBus.booked.push(...selectedSeats);
+bookings.push(booking);
+save();
+
+document.getElementById("seatArea").innerHTML=`
+<div class="card">
+<h2>✓ Booking Confirmed!</h2>
+<h3 style="text-align:center;color:#2878ed">PNR: ${pnr}</h3>
+<p>Passenger: ${escapeHTML(name)}</p>
+<p>Bus: ${escapeHTML(selectedBus.name)}</p>
+<p>Route: ${escapeHTML(selectedBus.from)} → ${escapeHTML(selectedBus.to)}</p>
+<p>Seats: ${booking.seats.join(", ")}</p>
+<p>Amount: ₹${booking.amount}</p>
+<p>Payment: Demo only – no payment collected.</p>
+<button onclick="window.print()">Print Ticket</button>
+</div>`;
+
+selectedBus=null;
+selectedSeats=[];
+}
+
+// SAFE HTML
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+// LOOK UP TICKET
+function findTicket(){
+let pnr=document.getElementById("pnrSearch").value.trim().toUpperCase();
+let b=bookings.find(x=>x.pnr===pnr);
+let area=document.getElementById("ticketArea");
+
+if(!b){
+area.innerHTML="<p class='message'>Ticket not found.</p>";
+return;
+}
+
+area.innerHTML=`
+<div class="card">
+<h3>Booking Details</h3>
+<h2>${escapeHTML(b.pnr)}</h2>
+<p>Passenger: ${escapeHTML(b.name)}</p>
+<p>Bus: ${escapeHTML(b.bus)}</p>
+<p>Route: ${escapeHTML(b.from)} → ${escapeHTML(b.to)}</p>
+<p>Date: ${escapeHTML(b.date)}</p>
+<p>Seats: ${b.seats.join(", ")}</p>
+<p>Amount: ₹${b.amount}</p>
+<p>Status: ${escapeHTML(b.status)}</p>
+<button onclick="window.print()">Print Ticket</button>
+</div>`;
+}
+
+// ADMIN LOGIN
+function login(){
+let user=document.getElementById("adminUser").value;
+let pass=document.getElementById("adminPass").value;
+
+if(user==="admin"&&pass==="NexBus@123"){
+adminLoggedIn=true;
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("adminArea").classList.remove("hidden");
+updateAdmin();
+}else{
+document.getElementById("loginMessage").textContent="Invalid username or password.";
+}
+}
+
+function logout(){
+adminLoggedIn=false;
+document.getElementById("adminArea").classList.add("hidden");
+document.getElementById("loginBox").classList.remove("hidden");
+}
+
+// ADD BUS
+function addBus(){
+if(!adminLoggedIn)return;
+
+let name=document.getElementById("newBusName").value.trim();
+let from=document.getElementById("newBusFrom").value.trim();
+let to=document.getElementById("newBusTo").value.trim();
+let date=document.getElementById("newBusDate").value;
+let time=document.getElementById("newBusTime").value;
+let price=Number(document.getElementById("newBusPrice").value);
+let seats=Number(document.getElementById("newBusSeats").value);
+
+if(!name||!from||!to||from.toLowerCase()===to.toLowerCase()||!date||date<dateString||!time||!Number.isFinite(price)||price<0||!Number.isInteger(seats)||seats<1||seats>100){
+document.getElementById("addMessage").textContent="Enter valid bus details.";
+return;
+}
+
+buses.push({
+id:Date.now(),
+name,from,to,date,time,price,seats,booked:[]
+});
+
+save();
+document.getElementById("addMessage").textContent="Bus added successfully!";
+updateAdmin();
+}
+
+// ADMIN DASHBOARD
+function updateAdmin(){
+if(!adminLoggedIn)return;
+
+document.getElementById("busCount").textContent=buses.length;
+document.getElementById("bookingCount").textContent=bookings.length;
+
+let revenue=bookings.filter(b=>b.status==="CONFIRMED").reduce((sum,b)=>sum+b.amount,0);
+document.getElementById("revenue").textContent="₹"+revenue.toLocaleString("en-IN");
+
+let table=document.getElementById("bookingTable");
+table.innerHTML="";
+
+bookings.forEach((b,index)=>{
+let tr=document.createElement("tr");
+tr.innerHTML=`
+<td>${escapeHTML(b.pnr)}</td>
+<td>${escapeHTML(b.name)}</td>
+<td>${escapeHTML(b.from)} → ${escapeHTML(b.to)}</td>
+<td>${b.seats.join(", ")}</td>
+<td>₹${b.amount}</td>
+<td>${escapeHTML(b.status)}</td>
+<td>${b.status==="CONFIRMED"?'<button class="cancel">Cancel</button>':'-'}</td>`;
+
+let cancel=tr.querySelector(".cancel");
+
+if(cancel){
+cancel.addEventListener("click",()=>{
+if(!confirm("Cancel this booking?"))return;
+
+b.status="CANCELLED";
+
+let bus=buses.find(x=>x.name===b.bus&&x.from===b.from&&x.to===b.to&&x.date===b.date);
+
+if(bus){
+bus.booked=bus.booked.filter(s=>!b.seats.includes(s));
+}
+
+save();
+updateAdmin();
+});
+}
+
+table.appendChild(tr);
+});
+}
+
+</script>
+</body>
+</html>
