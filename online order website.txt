@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murugan Bakery - Online Food Ordering</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#fff8ef;
+color:#382417;
+}
+header{
+background:#572b19;
+color:white;
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:bold;color:#ffcf8c}
+nav a{
+color:white;text-decoration:none;
+margin:8px;font-weight:bold;
+}
+.hero{
+background:linear-gradient(#32180dbb,#32180dbb),
+url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200')
+center/cover;
+color:white;text-align:center;padding:85px 15px;
+}
+.hero h1{font-size:42px;color:#ffce85;margin-bottom:15px}
+.hero p{font-size:18px;margin-bottom:20px}
+button,.btn{
+background:#a34d23;color:white;
+padding:12px 20px;border:0;
+border-radius:6px;cursor:pointer;
+text-decoration:none;display:inline-block;
+}
+button:hover,.btn:hover{background:#743315}
+section{padding:45px 6%}
+h2{text-align:center;color:#793a1c;margin-bottom:25px}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:20px;
+}
+.card{
+background:white;border-radius:12px;
+overflow:hidden;text-align:center;
+box-shadow:0 3px 12px #0001;padding-bottom:18px;
+}
+.card img{width:100%;height:170px;object-fit:cover}
+.card h3{margin:13px}
+.card p{color:#815a43;margin:8px}
+.price{font-size:21px;font-weight:bold;color:#bd4d1b;margin:10px}
+.card button{margin-top:8px}
+#cart,#checkout{
+max-width:750px;margin:20px auto;
+background:white;padding:22px;
+border-radius:12px;
+box-shadow:0 3px 12px #0001;
+}
+.cart-item{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;
+padding:12px 0;border-bottom:1px solid #eee;
+}
+.cart-item button{padding:6px 11px;margin:2px}
+input,textarea,select{
+width:100%;padding:13px;margin:8px 0;
+border:1px solid #ddd;border-radius:6px;
+font-size:15px;
+}
+.total{
+font-size:23px;font-weight:bold;
+color:#a34d23;text-align:right;margin:20px 0;
+}
+#checkout button{width:100%;margin-top:12px}
+.contact{text-align:center;background:#f7e9d8;line-height:2}
+footer{background:#572b19;color:white;text-align:center;padding:25px}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{justify-content:center;gap:12px}
+nav{text-align:center}
+.cart-item{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🍰 MURUGAN BAKERY</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Food Menu</a>
+<a href="#cart">My Cart 🛒</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Murugan Bakery</h1>
+<p>Delicious Food Delivered To Your Home!</p>
+<p>Fresh Food | Best Quality | Tasty Snacks</p>
+<a href="#menu" class="btn">Order Food Now</a>
+</div>
+
+<section id="menu">
+<h2>🍕 Our Food Menu</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Cake">
+<h3>Chocolate Cake</h3>
+<p>Fresh Chocolate Cake</p>
+<div class="price">₹450</div>
+<button onclick="add('Chocolate Cake',450)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Puff">
+<h3>Veg Puff</h3>
+<p>Crispy & Tasty</p>
+<div class="price">₹20</div>
+<button onclick="add('Veg Puff',20)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+<h3>Burger</h3>
+<p>Fresh & Delicious</p>
+<div class="price">₹80</div>
+<button onclick="add('Burger',80)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+<h3>Pizza</h3>
+<p>Cheesy Pizza</p>
+<div class="price">₹150</div>
+<button onclick="add('Pizza',150)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500" alt="Bread">
+<h3>Fresh Bread</h3>
+<p>Soft & Fresh Bread</p>
+<div class="price">₹40</div>
+<button onclick="add('Fresh Bread',40)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500" alt="Cookies">
+<h3>Cookies</h3>
+<p>Fresh Bakery Cookies</p>
+<div class="price">₹100</div>
+<button onclick="add('Cookies',100)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500" alt="Cupcake">
+<h3>Cup Cake</h3>
+<p>Sweet Cup Cakes</p>
+<div class="price">₹50</div>
+<button onclick="add('Cup Cake',50)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Donut">
+<h3>Donuts</h3>
+<p>Chocolate Donuts</p>
+<div class="price">₹60</div>
+<button onclick="add('Donuts',60)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<section id="cart">
+<h2>🛒 Your Shopping Cart</h2>
+<div id="cartItems">
+<p style="text-align:center">Your cart is empty.</p>
+</div>
+<div class="total" id="total">Total: ₹0</div>
+<a href="#checkout" class="btn">Proceed to Order</a>
+</section>
+
+<section id="checkout">
+<h2>📦 Customer Details</h2>
+
+<form id="orderForm">
+<input id="customer" placeholder="Your Full Name" required>
+
+<input id="phone" type="tel"
+placeholder="Your Mobile Number"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<textarea id="address" rows="3"
+placeholder="Enter Your Full Delivery Address"
+required></textarea>
+
+<select id="payment" required>
+<option value="">Select Payment Method</option>
+<option value="Cash on Delivery">Cash on Delivery</option>
+<option value="UPI (Confirm with shop)">UPI (Confirm with shop)</option>
+</select>
+
+<button type="submit">Order Now on WhatsApp</button>
+</form>
+
+<p style="text-align:center;margin-top:15px">
+📍 Delivery Location: Vaikaimedu
+</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Murugan Bakery</h2>
+<p>📍 Address: Vaikaimedu</p>
+<p>📞 Phone: 8939810862</p>
+<a href="tel:8939810862" class="btn">Call Now</a>
+<a href="https://wa.me/918939810862" class="btn">WhatsApp</a>
+</section>
+
+<footer>
+<h3>🍰 MURUGAN BAKERY</h3>
+<p>Fresh Food & Fast Delivery</p>
+<p>Vaikaimedu | Contact: 8939810862</p>
+<p>© 2026 Murugan Bakery</p>
+</footer>
+
+<script>
+let cart={};
+
+function add(name,price){
+if(cart[name]){
+cart[name].qty++;
+}else{
+cart[name]={price:price,qty:1};
+}
+render();
+}
+
+function change(name,amount){
+if(!cart[name])return;
+cart[name].qty+=amount;
+if(cart[name].qty<=0)delete cart[name];
+render();
+}
+
+function render(){
+let box=document.getElementById("cartItems");
+let total=0;
+box.innerHTML="";
+
+let names=Object.keys(cart);
+
+if(names.length===0){
+box.innerHTML="<p style='text-align:center'>Your cart is empty.</p>";
+}
+
+names.forEach(name=>{
+let item=cart[name];
+let subtotal=item.price*item.qty;
+total+=subtotal;
+
+let div=document.createElement("div");
+div.className="cart-item";
+
+let info=document.createElement("span");
+info.textContent=name+" - ₹"+item.price+" × "+item.qty;
+
+let controls=document.createElement("div");
+let minus=document.createElement("button");
+minus.textContent="-";
+minus.onclick=()=>change(name,-1);
+
+let plus=document.createElement("button");
+plus.textContent="+";
+plus.onclick=()=>change(name,1);
+
+controls.append(minus,plus);
+div.append(info,controls);
+box.appendChild(div);
+});
+
+document.getElementById("total").textContent="Total: ₹"+total;
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let names=Object.keys(cart);
+if(names.length===0){
+alert("Please add food items to your cart!");
+return;
+}
+
+let customer=document.getElementById("customer").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let address=document.getElementById("address").value.trim();
+let payment=document.getElementById("payment").value;
+
+if(!customer||!/^[0-9]{10}$/.test(phone)||!address||!payment){
+alert("Please enter valid customer details.");
+return;
+}
+
+let total=0;
+let message="NEW ORDER - MURUGAN BAKERY%0A";
+message+="----------------------%0A";
+message+="Customer: "+customer+"%0A";
+message+="Phone: "+phone+"%0A";
+message+="Delivery Address: "+address+"%0A";
+message+="----------------------%0A";
+message+="ORDER ITEMS:%0A";
+
+names.forEach(name=>{
+let item=cart[name];
+let subtotal=item.price*item.qty;
+total+=subtotal;
+message+=name+" x "+item.qty+" = Rs."+subtotal+"%0A";
+});
+
+message+="----------------------%0A";
+message+="TOTAL: Rs."+total+"%0A";
+message+="Payment: "+payment+"%0A";
+message+="Delivery Area: Vaikaimedu";
+
+let whatsapp="https://wa.me/918939810862?text="+
+encodeURIComponent(message.replace(/%0A/g,"\n"));
+
+window.open(whatsapp,"_blank");
+});
+
+render();
+</script>
+
+</body>
+</html>
