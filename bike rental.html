@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhivya Motors - Bike Rental</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#f4f6fa;color:#17243b;
+}
+header{
+background:#101d35;color:white;
+padding:18px 6%;
+display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:26px;font-weight:bold;color:#ffbd45}
+nav a{
+color:white;text-decoration:none;
+margin:8px;font-weight:bold;font-size:14px;
+}
+nav a:hover{color:#ffbd45}
+.hero{
+background:linear-gradient(#101d35bb,#101d35bb),
+url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1400') center/cover;
+color:white;text-align:center;padding:110px 15px;
+}
+.hero h1{font-size:46px;color:#ffbd45;margin-bottom:15px}
+.hero p{font-size:18px;margin:12px}
+.btn,button{
+background:#f3b333;color:#17243b;
+padding:12px 20px;border:0;
+border-radius:6px;cursor:pointer;
+text-decoration:none;display:inline-block;
+font-weight:bold;
+}
+button:hover,.btn:hover{background:#ffd16d}
+section{padding:55px 6%}
+h2{text-align:center;font-size:30px;margin-bottom:30px}
+.subtitle{text-align:center;color:#68778c;margin-top:-18px;margin-bottom:25px}
+.categories{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;margin-bottom:35px;
+}
+.category{
+background:white;padding:18px;text-align:center;
+border-radius:10px;box-shadow:0 3px 12px #0001;
+font-weight:bold;cursor:pointer;
+}
+.category:hover{background:#fff0ce}
+.bikes{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+}
+.card{
+background:white;border-radius:12px;
+overflow:hidden;box-shadow:0 3px 15px #0001;
+padding-bottom:20px;
+}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{margin:15px}
+.card p{margin:9px 15px;color:#68778c;font-size:14px}
+.price{font-size:22px;color:#c17b12;font-weight:bold;margin:12px 15px}
+.card button{margin-left:15px}
+.booking{
+max-width:700px;margin:auto;background:white;
+padding:28px;border-radius:12px;
+box-shadow:0 3px 15px #0001;
+}
+input,select,textarea{
+width:100%;padding:13px;margin:8px 0;
+border:1px solid #d5dce6;border-radius:6px;
+font-size:15px;
+}
+label{font-weight:bold;font-size:14px}
+.booking button{width:100%;margin-top:15px}
+#estimate{
+background:#fff1ce;padding:15px;
+margin-top:15px;border-radius:7px;
+font-weight:bold;color:#89530b;
+}
+.features{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;
+}
+.feature{
+background:white;text-align:center;padding:25px;
+border-radius:10px;box-shadow:0 3px 12px #0001;
+}
+.feature h3{color:#c18720;margin:12px}
+.about{text-align:center;background:#eaf0f8;line-height:1.9}
+.contact{text-align:center;line-height:2}
+.contact a{color:#a86b0b;text-decoration:none}
+footer{
+background:#101d35;color:white;
+text-align:center;padding:28px;line-height:2;
+}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{justify-content:center}
+nav{text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🏍️ DHIVYA MOTORS</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#bikes">Bikes</a>
+<a href="#booking">Book Now</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+<h1>DHIVYA MOTORS</h1>
+<p>Bike Rental & Two Wheeler Booking</p>
+<p>Ride Your Dream Bike At Affordable Prices!</p>
+<a href="#bikes" class="btn">Explore Bikes</a>
+<a href="#booking" class="btn">Rent Now</a>
+</div>
+
+<!-- FEATURES -->
+<section>
+<h2>Why Choose Dhivya Motors?</h2>
+<div class="features">
+<div class="feature">
+<h3>🏍️ All Types</h3>
+<p>Different categories of bikes.</p>
+</div>
+<div class="feature">
+<h3>💰 Best Prices</h3>
+<p>Affordable rental packages.</p>
+</div>
+<div class="feature">
+<h3>📲 Easy Booking</h3>
+<p>Book directly through WhatsApp.</p>
+</div>
+<div class="feature">
+<h3>🛡️ Safe Riding</h3>
+<p>Vehicle checks and helmet availability.</p>
+</div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="bikes">
+<h2>Our Bike Collections 🏍️</h2>
+<p class="subtitle">Choose your favourite bike and book online.</p>
+
+<div class="categories">
+<div class="category" onclick="filterBikes('All')">🏍️ All Bikes</div>
+<div class="category" onclick="filterBikes('Scooter')">🛵 Scooters</div>
+<div class="category" onclick="filterBikes('Normal')">🚲 Normal Bikes</div>
+<div class="category" onclick="filterBikes('Sports')">🏁 Sports Bikes</div>
+<div class="category" onclick="filterBikes('Cruiser')">🔥 Cruisers</div>
+<div class="category" onclick="filterBikes('Adventure')">⛰️ Adventure</div>
+<div class="category" onclick="filterBikes('Electric')">⚡ Electric</div>
+</div>
+
+<div class="bikes" id="bikeList"></div>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="booking">
+<h2>Online Bike Rental Booking</h2>
+
+<div class="booking">
+<form id="bookingForm">
+
+<label>Customer Name</label>
+<input id="name" placeholder="Enter your full name" required>
+
+<label>Mobile Number</label>
+<input id="phone" type="tel" maxlength="10"
+pattern="[0-9]{10}" placeholder="10 digit mobile number" required>
+
+<label>Age</label>
+<input id="age" type="number" min="18" max="100"
+placeholder="Enter your age" required>
+
+<label>Select Bike</label>
+<select id="bike" required>
+<option value="">Choose Bike</option>
+</select>
+
+<label>Pickup Date</label>
+<input id="pickup" type="date" required>
+
+<label>Return Date</label>
+<input id="returnDate" type="date" required>
+
+<label>Pickup Time</label>
+<input id="time" type="time" required>
+
+<label>Pickup Location</label>
+<input id="location" placeholder="Enter pickup location" required>
+
+<label>Driving Licence Type</label>
+<select id="licence" required>
+<option value="">Select Licence</option>
+<option>Valid Two Wheeler Driving Licence</option>
+<option>Valid International Driving Permit</option>
+</select>
+
+<label>Rental Duration</label>
+<select id="duration">
+<option value="Daily">Daily</option>
+<option value="Weekly">Weekly</option>
+<option value="Monthly">Monthly</option>
+</select>
+
+<label>Additional Requirements</label>
+<textarea id="notes" rows="3"
+placeholder="Enter any special requirements"></textarea>
+
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px">
+<input type="checkbox" id="agree" required
+style="width:auto;margin:0">
+<span>I confirm that I have a valid driving licence and agree to verify the rental terms before vehicle collection.</span>
+</label>
+
+<div id="estimate">Estimated Rental: Select bike and dates.</div>
+
+<button type="submit">📲 Send Booking Request on WhatsApp</button>
+
+</form>
+
+<p style="text-align:center;color:#777;margin-top:15px">
+Booking will be confirmed after Dhivya Motors contacts you.
+</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+<h2>About Dhivya Motors</h2>
+<p>
+Welcome to Dhivya Motors! We offer different types of
+two-wheelers for rental, including scooters, commuter bikes,
+sports bikes, cruiser bikes, adventure motorcycles and
+electric scooters.
+
+Our goal is to make your journey comfortable and affordable.
+Book your favourite bike easily through our website.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+
+<p>📍 <b>Address:</b></p>
+<p>Vaikaimedu, Perundhurai (PO), Erode, Tamil Nadu.</p>
+
+<p>📞 <b>Phone Numbers:</b></p>
+<p><a href="tel:8939810862">8939810862</a></p>
+<p><a href="tel:9952619359">9952619359</a></p>
+
+<a class="btn" href="https://wa.me/918939810862">WhatsApp Booking</a>
+<a class="btn" href="tel:8939810862">Call Now</a>
+
+<br><br>
+
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=Vaikaimedu+Perundhurai+Erode+Tamil+Nadu">
+📍 Find Us on Google Maps
+</a>
+</section>
+
+<footer>
+<h2 style="color:#ffbd45">DHIVYA MOTORS</h2>
+<p>Bike Rental | Scooter Rental | Sports Bike Rental</p>
+<p>Vaikaimedu, Perundhurai (PO), Erode.</p>
+<p>8939810862 | 9952619359</p>
+<p>© 2026 Dhivya Motors. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// EDIT BIKE DETAILS AND DAILY PRICES HERE
+const bikes=[
+{
+name:"Honda Activa",
+type:"Scooter",
+price:500,
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
+details:"Automatic | Gearless | Comfortable"
+},
+{
+name:"TVS Jupiter",
+type:"Scooter",
+price:550,
+image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600",
+details:"Automatic | Family Scooter"
+},
+{
+name:"Hero Splendor Plus",
+type:"Normal",
+price:600,
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
+details:"Commuter | Fuel Efficient"
+},
+{
+name:"Honda Shine",
+type:"Normal",
+price:650,
+image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600",
+details:"125cc | Comfortable Ride"
+},
+{
+name:"Yamaha R15",
+type:"Sports",
+price:1500,
+image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600",
+details:"Sports Bike | Stylish"
+},
+{
+name:"Yamaha MT-15",
+type:"Sports",
+price:1400,
+image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600",
+details:"Street Sports Motorcycle"
+},
+{
+name:"Royal Enfield Classic 350",
+type:"Cruiser",
+price:1800,
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
+details:"Classic Style | 350cc"
+},
+{
+name:"Royal Enfield Hunter 350",
+type:"Cruiser",
+price:1600,
+image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600",
+details:"Modern Retro Motorcycle"
+},
+{
+name:"Royal Enfield Himalayan",
+type:"Adventure",
+price:2200,
+image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600",
+details:"Adventure Touring Motorcycle"
+},
+{
+name:"Adventure Touring Bike",
+type:"Adventure",
+price:2500,
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
+details:"Long Distance Touring"
+},
+{
+name:"Electric Scooter",
+type:"Electric",
+price:450,
+image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
+details:"Electric | Eco Friendly"
+},
+{
+name:"Premium Electric Scooter",
+type:"Electric",
+price:600,
+image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600",
+details:"Electric | Modern Design"
+}
+];
+
+const bikeList=document.getElementById("bikeList");
+const bikeSelect=document.getElementById("bike");
+
+function displayBikes(category="All"){
+bikeList.innerHTML="";
+
+bikes.filter(b=>category==="All"||b.type===category)
+.forEach(b=>{
+let card=document.createElement("div");
+card.className="card";
+
+let img=document.createElement("img");
+img.src=b.image;
+img.alt=b.name;
+
+let title=document.createElement("h3");
+title.textContent=b.name;
+
+let details=document.createElement("p");
+details.textContent=b.details;
+
+let type=document.createElement("p");
+type.textContent="Category: "+b.type;
+
+let price=document.createElement("div");
+price.className="price";
+price.textContent="₹"+b.price+" / Day";
+
+let btn=document.createElement("button");
+btn.textContent="Rent This Bike";
+btn.onclick=()=>selectBike(b.name);
+
+card.append(img,title,details,type,price,btn);
+bikeList.appendChild(card);
+});
+}
+
+function filterBikes(type){
+displayBikes(type);
+document.getElementById("bikes").scrollIntoView({behavior:"smooth"});
+}
+
+function selectBike(name){
+bikeSelect.value=name;
+calculate();
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+// LOAD BIKE DROPDOWN
+bikes.forEach(b=>{
+let option=document.createElement("option");
+option.value=b.name;
+option.textContent=b.name+" - ₹"+b.price+"/day";
+bikeSelect.appendChild(option);
+});
+
+displayBikes();
+
+// MINIMUM DATE
+const now=new Date();
+const today=now.getFullYear()+"-"+
+String(now.getMonth()+1).padStart(2,"0")+"-"+
+String(now.getDate()).padStart(2,"0");
+
+document.getElementById("pickup").min=today;
+document.getElementById("returnDate").min=today;
+
+function calculate(){
+let name=bikeSelect.value;
+let start=document.getElementById("pickup").value;
+let end=document.getElementById("returnDate").value;
+let duration=document.getElementById("duration").value;
+let output=document.getElementById("estimate");
+
+let bike=bikes.find(b=>b.name===name);
+
+if(!bike||!start||!end){
+output.textContent="Estimated Rental: Select bike and dates.";
+return;
+}
+
+let days=Math.ceil(
+(new Date(end+"T00:00:00")-
+new Date(start+"T00:00:00"))/86400000
+);
+
+if(days<1){
+output.textContent="Return date must be after pickup date.";
+return;
+}
+
+let total;
+
+if(duration==="Weekly"){
+total=Math.ceil(days/7)*bike.price*7;
+}else if(duration==="Monthly"){
+total=Math.ceil(days/30)*bike.price*30;
+}else{
+total=days*bike.price;
+}
+
+output.textContent="Estimated Rental: ₹"+
+total.toLocaleString("en-IN")+" ("+days+" days)";
+}
+
+["bike","pickup","returnDate","duration"].forEach(id=>{
+document.getElementById(id).addEventListener("change",calculate);
+});
+
+document.getElementById("pickup").addEventListener("change",function(){
+document.getElementById("returnDate").min=this.value;
+calculate();
+});
+
+// WHATSAPP BOOKING
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let age=Number(document.getElementById("age").value);
+let bikeName=bikeSelect.value;
+let pickup=document.getElementById("pickup").value;
+let ret=document.getElementById("returnDate").value;
+let time=document.getElementById("time").value;
+let location=document.getElementById("location").value.trim();
+let licence=document.getElementById("licence").value;
+let duration=document.getElementById("duration").value;
+let notes=document.getElementById("notes").value.trim();
+
+let bike=bikes.find(b=>b.name===bikeName);
+
+let days=Math.ceil(
+(new Date(ret+"T00:00:00")-
+new Date(pickup+"T00:00:00"))/86400000
+);
+
+if(!name||!/^[0-9]{10}$/.test(phone)||
+!bike||!pickup||!ret||!time||!location||
+!licence||age<18||days<1||
+!document.getElementById("agree").checked){
+alert("Please complete all booking details correctly.");
+return;
+}
+
+let total;
+
+if(duration==="Weekly"){
+total=Math.ceil(days/7)*bike.price*7;
+}else if(duration==="Monthly"){
+total=Math.ceil(days/30)*bike.price*30;
+}else{
+total=days*bike.price;
+}
+
+let message=
+"NEW BIKE RENTAL REQUEST - DHIVYA MOTORS\n\n"+
+"Customer: "+name+"\n"+
+"Mobile: "+phone+"\n"+
+"Age: "+age+"\n"+
+"Bike: "+bikeName+"\n"+
+"Pickup Date: "+pickup+"\n"+
+"Return Date: "+ret+"\n"+
+"Pickup Time: "+time+"\n"+
+"Pickup Location: "+location+"\n"+
+"Licence: "+licence+"\n"+
+"Rental Plan: "+duration+"\n"+
+"Duration: "+days+" Days\n"+
+"Estimated Rental: Rs."+total+"\n"+
+"Requirements: "+(notes||"None")+"\n\n"+
+"Please confirm bike availability and final rental price.";
+
+window.open(
+"https://wa.me/918939810862?text="+
+encodeURIComponent(message),
+"_blank"
+);
+});
+
+</script>
+
+</body>
+</html>
