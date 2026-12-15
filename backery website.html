@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murugan Bakery | Harur</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fffaf3;color:#402515}
+header{background:#572b19;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:bold;color:#ffc879}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{background:linear-gradient(#381a10aa,#381a10aa),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400') center/cover;text-align:center;color:white;padding:110px 15px}
+.hero h1{font-size:48px;color:#ffce85;margin-bottom:15px}
+.hero p{font-size:19px;margin-bottom:20px}
+.btn,button{background:#a34d23;color:white;padding:13px 24px;border:0;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;margin:5px}
+section{padding:60px 7%}
+h2{text-align:center;font-size:32px;margin-bottom:30px;color:#793a1c}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #0001;text-align:center;padding-bottom:20px}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{margin:15px}
+.card p{margin:10px;color:#8c573a}
+.price{font-size:21px;font-weight:bold;color:#b54c1c}
+.about{text-align:center;background:#f8eadb;line-height:1.8}
+.contact{text-align:center;line-height:2;background:#fff5e9}
+.contact p{margin:10px}
+.contact a{color:#a34d23}
+footer{background:#572b19;color:white;text-align:center;padding:25px;line-height:2}
+@media(max-width:600px){
+header{justify-content:center;gap:15px}
+nav{text-align:center}
+.hero h1{font-size:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🍰 MURUGAN BAKERY</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Murugan Bakery</h1>
+<p>Freshness in Every Bite!</p>
+<p>Delicious Cakes, Snacks & Sweets</p>
+<a href="#products" class="btn">Explore Products</a>
+</div>
+
+<section id="products">
+<h2>Our Delicious Products 🍰</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Chocolate cake">
+<h3>Chocolate Cake</h3>
+<p>Fresh & Delicious Cake</p>
+<div class="price">₹450</div>
+<button onclick="order('Chocolate Cake',450)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500" alt="Fresh bread">
+<h3>Fresh Bread</h3>
+<p>Soft & Fresh Bread</p>
+<div class="price">₹40</div>
+<button onclick="order('Fresh Bread',40)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Puffs">
+<h3>Veg Puffs</h3>
+<p>Crispy & Tasty Puffs</p>
+<div class="price">₹20</div>
+<button onclick="order('Veg Puffs',20)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500" alt="Cookies">
+<h3>Cookies</h3>
+<p>Fresh Bakery Cookies</p>
+<div class="price">₹100</div>
+<button onclick="order('Cookies',100)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500" alt="Cupcakes">
+<h3>Cup Cakes</h3>
+<p>Sweet & Soft Cupcakes</p>
+<div class="price">₹50</div>
+<button onclick="order('Cup Cakes',50)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Donuts">
+<h3>Donuts</h3>
+<p>Chocolate Donuts</p>
+<div class="price">₹60</div>
+<button onclick="order('Donuts',60)">Order Now</button>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>About Murugan Bakery</h2>
+<p>
+Welcome to Murugan Bakery! We make delicious cakes,
+fresh bread, tasty snacks and sweets with love.
+Our goal is to provide fresh and quality bakery products
+at affordable prices.
+</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+
+<p>📍 <b>Address:</b></p>
+<p>Harur (Palayapettai),<br>
+Harur (TK & PO),<br>
+Dharmapuri (DT), Tamil Nadu.</p>
+
+<p>📞 <b>Contact Numbers:</b></p>
+<p><a href="tel:8940940862">8940940862</a></p>
+<p><a href="tel:8939810862">8939810862</a></p>
+
+<p>🕒 Opening Time: 8 AM - 10 PM</p>
+
+<a class="btn" href="https://wa.me/918940940862">
+WhatsApp Order - 8940940862
+</a>
+
+<a class="btn" href="https://wa.me/918939810862">
+WhatsApp Order - 8939810862
+</a>
+
+<br><br>
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=Palayapettai+Harur+Dharmapuri+Tamil+Nadu">
+📍 Find Our Shop on Google Maps
+</a>
+
+</section>
+
+<footer>
+<h3>🍰 MURUGAN BAKERY</h3>
+<p>Harur (Palayapettai), Dharmapuri.</p>
+<p>Contact: 8940940862 | 8939810862</p>
+<p>Thank You! Visit Again ❤️</p>
+<p>© 2026 Murugan Bakery. All Rights Reserved.</p>
+</footer>
+
+<script>
+function order(product,price){
+let message="Hello Murugan Bakery! I want to order "+
+product+". Price: Rs."+price;
+
+let phone="918940940862";
+
+window.open("https://wa.me/"+phone+
+"?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+
+</body>
+</html>
