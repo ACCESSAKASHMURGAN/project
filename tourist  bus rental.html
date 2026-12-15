@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhivya Rentals | Bus Booking</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080d16;color:white;
+}
+header{
+background:#111c2c;padding:18px 6%;
+display:flex;justify-content:space-between;
+align-items:center;position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:bold;color:#ffbf35}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+.hero{
+min-height:570px;display:flex;align-items:center;
+padding:70px 8%;
+background:linear-gradient(90deg,#080d16 20%,#080d1688),
+url('https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=1600') center/cover;
+}
+.hero h1{font-size:clamp(40px,7vw,75px);line-height:1.1}
+.hero h1 span{color:#ffbf35}
+.hero p{font-size:18px;line-height:1.8;margin:22px 0}
+.btn{
+display:inline-block;background:#ffbf35;color:#111;
+padding:14px 24px;border-radius:6px;
+text-decoration:none;font-weight:bold;margin:5px;
+}
+section{padding:75px 7%;text-align:center}
+h2{font-size:35px;margin-bottom:15px;color:#ffbf35}
+.sub{color:#bbc5d3;margin-bottom:35px}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+}
+.card{
+background:#152338;padding:25px;border-radius:13px;
+border:1px solid #2b405c;transition:.3s;
+}
+.card:hover{transform:translateY(-8px);border-color:#ffbf35}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:9px}
+.card h3{color:#ffbf35;margin:15px 0}
+.card p{color:#c1cad6;line-height:1.6}
+.icon{font-size:45px}
+.buses{background:#101b2b}
+.booking{max-width:600px;margin:auto;background:#152338;
+padding:30px;border-radius:14px;text-align:left}
+input,select{
+width:100%;padding:14px;margin:10px 0 18px;
+background:#091321;color:white;border:1px solid #43536b;
+border-radius:6px;
+}
+button{
+width:100%;padding:16px;background:#ffbf35;
+border:0;border-radius:6px;font-weight:bold;font-size:16px;
+cursor:pointer;
+}
+.contact{background:#101b2b}
+footer{padding:30px;text-align:center;background:#050911;color:#bbb}
+.road{
+height:100px;background:#252525;position:relative;
+overflow:hidden;border-top:5px solid #777;
+border-bottom:5px solid #777;
+}
+.road:after{
+content:"";position:absolute;top:43px;left:0;width:200%;
+border-top:5px dashed white;
+animation:road 4s linear infinite;
+}
+.movingbus{
+position:absolute;top:5px;font-size:65px;
+animation:drive 8s linear infinite;
+}
+@keyframes drive{
+from{left:-100px}to{left:110%}
+}
+@keyframes road{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+@media(max-width:650px){
+header{flex-direction:column;gap:15px}
+nav a{margin:5px;font-size:12px}
+.hero{min-height:450px}
+section{padding:55px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚌 DHIVYA RENTALS</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#services">SERVICES</a>
+<a href="#buses">BUSES</a>
+<a href="#booking">BOOKING</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<h1>DHIVYA<br><span>RENTALS</span></h1>
+<p>
+Your Journey, Our Responsibility!<br>
+Family Trip | College IV | Boys Trip | Girls Trip<br>
+All Types of Indian Bus Rentals Available
+</p>
+<a href="#booking" class="btn">BOOK YOUR BUS</a>
+<a href="tel:8939810862" class="btn">CALL NOW</a>
+</div>
+</div>
+
+<div class="road">
+<div class="movingbus">🚌</div>
+</div>
+
+<section id="services">
+<h2>OUR SERVICES</h2>
+<p class="sub">Travel together, enjoy together!</p>
+<div class="cards">
+<div class="card"><div class="icon">👨‍👩‍👧‍👦</div>
+<h3>Family Trip</h3><p>Enjoy memorable family tours and vacations.</p></div>
+
+<div class="card"><div class="icon">🎓</div>
+<h3>College IV</h3><p>Industrial visits, college tours and educational trips.</p></div>
+
+<div class="card"><div class="icon">😎</div>
+<h3>Boys Trip</h3><p>Friends trips, adventure and weekend tours.</p></div>
+
+<div class="card"><div class="icon">💃</div>
+<h3>Girls Trip</h3><p>Group travel and comfortable holiday journeys.</p></div>
+
+<div class="card"><div class="icon">💍</div>
+<h3>Marriage Trips</h3><p>Wedding and family function transportation.</p></div>
+
+<div class="card"><div class="icon">🌍</div>
+<h3>Tour Packages</h3><p>Local and outstation travel services.</p></div>
+</div>
+</section>
+
+<section class="buses" id="buses">
+<h2>OUR BUS COLLECTION</h2>
+<p class="sub">Indian Tourist Bus Rental Services</p>
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=700" alt="Indian bus">
+<h3>Luxury Tourist Bus</h3>
+<p>Comfortable long-distance group travel.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=700" alt="Tourist coach">
+<h3>AC / Non AC Bus</h3>
+<p>Choose the travel comfort you need.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=700" alt="Mini bus">
+<h3>Mini Bus</h3>
+<p>Perfect for family and small group trips.</p>
+</div>
+
+</div>
+<p style="margin-top:25px;color:#ddd">
+Inspired by Indian private bus styles like Komban and Murugan.
+</p>
+</section>
+
+<section id="booking">
+<h2>BOOK YOUR BUS</h2>
+<p class="sub">Fill your details to get a booking enquiry.</p>
+
+<div class="booking">
+<form id="bookingForm">
+
+<label>Name</label>
+<input id="name" placeholder="Enter your name" required>
+
+<label>Mobile Number</label>
+<input id="phone" type="tel" placeholder="Enter mobile number" required>
+
+<label>Trip Type</label>
+<select id="trip">
+<option>Family Trip</option>
+<option>College IV</option>
+<option>Boys Trip</option>
+<option>Girls Trip</option>
+<option>Marriage Function</option>
+<option>Other</option>
+</select>
+
+<label>Starting Place</label>
+<input id="from" placeholder="Starting location" required>
+
+<label>Destination</label>
+<input id="to" placeholder="Destination" required>
+
+<label>Travel Date</label>
+<input id="date" type="date" required>
+
+<label>Number of Passengers</label>
+<input id="people" type="number" min="1" placeholder="Passengers" required>
+
+<button type="submit">SEND BOOKING ON WHATSAPP</button>
+</form>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>CONTACT US</h2>
+<p class="sub">DHIVYA RENTALS - Perundhurai, Erode</p>
+
+<h3>📍 Perundhurai, Erode, Tamil Nadu</h3><br>
+<h3>📞 8939810862</h3><br>
+<h3>📞 9952619359</h3><br>
+
+<a class="btn" href="tel:8939810862">CALL 1</a>
+<a class="btn" href="tel:9952619359">CALL 2</a>
+<a class="btn" href="https://wa.me/918939810862">WHATSAPP</a>
+</section>
+
+<footer>
+<h2>🚌 DHIVYA RENTALS</h2>
+<p>All Types of Bus Rental Available</p>
+<p>Perundhurai, Erode</p>
+<p>© 2026 DHIVYA RENTALS. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit",
+function(e){
+e.preventDefault();
+
+let msg =
+"DHIVYA RENTALS - NEW BOOKING\n\n"+
+"Name: "+document.getElementById("name").value+"\n"+
+"Phone: "+document.getElementById("phone").value+"\n"+
+"Trip: "+document.getElementById("trip").value+"\n"+
+"From: "+document.getElementById("from").value+"\n"+
+"To: "+document.getElementById("to").value+"\n"+
+"Date: "+document.getElementById("date").value+"\n"+
+"Passengers: "+document.getElementById("people").value;
+
+window.open("https://wa.me/918939810862?text="+
+encodeURIComponent(msg),"_blank");
+});
+</script>
+
+</body>
+</html>
