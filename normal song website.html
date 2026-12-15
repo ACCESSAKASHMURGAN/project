@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moodify - Music Search</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #10101c;
+  color: white;
+}
+
+header {
+  background: #1c1c2e;
+  padding: 22px;
+  text-align: center;
+  color: #ff65a3;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #aaa;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+input, select {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #25253b;
+  color: white;
+  font-size: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+select {
+  width: 160px;
+}
+
+h2 {
+  margin: 25px 0 15px;
+  color: #ff65a3;
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.moods button {
+  padding: 13px 20px;
+  border: 1px solid #ff65a3;
+  border-radius: 25px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.moods button:hover {
+  background: #ff65a3;
+}
+
+.song {
+  background: #222239;
+  padding: 17px;
+  border-radius: 12px;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.song p {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.song button {
+  background: #ff65a3;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+
+@media(max-width: 550px) {
+  .search-box {
+    flex-direction: column;
+  }
+  select {
+    width: 100%;
+  }
+  .song {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>🎧 MOODIFY</header>
+
+<div class="container">
+
+<div class="welcome">
+  <h1>Find Your Mood. Find Your Music.</h1>
+  <p>Every mood deserves a perfect song ❤️</p>
+</div>
+
+<div class="search-box">
+  <input type="text" id="search"
+  placeholder="Search your favourite song..."
+  oninput="displaySongs()">
+
+  <select id="language" onchange="displaySongs()">
+    <option value="All">All Languages</option>
+    <option value="Tamil">Tamil</option>
+    <option value="English">English</option>
+  </select>
+</div>
+
+<h2>Choose Your Mood 🎵</h2>
+
+<div class="moods">
+  <button onclick="chooseMood('All')">🌟 All</button>
+  <button onclick="chooseMood('Love')">❤️ Love</button>
+  <button onclick="chooseMood('Sad')">💔 Sad</button>
+  <button onclick="chooseMood('Happy')">😊 Happy</button>
+  <button onclick="chooseMood('Breakup')">🥺 Breakup</button>
+  <button onclick="chooseMood('Melody')">🎶 Melody</button>
+</div>
+
+<h2 id="heading">Popular Songs 🎧</h2>
+
+<div id="songList"></div>
+
+</div>
+
+<footer>
+  Made with ❤️ for Music Lovers
+</footer>
+
+<script>
+
+const songs = [
+  {name:"Maruvaarthai",movie:"Enai Noki Paayum Thota",lang:"Tamil",mood:"Love"},
+  {name:"Munbe Vaa",movie:"Sillunu Oru Kaadhal",lang:"Tamil",mood:"Love"},
+  {name:"Vaseegara",movie:"Minnale",lang:"Tamil",mood:"Love"},
+  {name:"Perfect",movie:"Ed Sheeran",lang:"English",mood:"Love"},
+  {name:"Po Nee Po",movie:"3",lang:"Tamil",mood:"Breakup"},
+  {name:"Kanave Kanave",movie:"David",lang:"Tamil",mood:"Sad"},
+  {name:"Ennai Vittu",movie:"Love Today",lang:"Tamil",mood:"Breakup"},
+  {name:"The Life of Ram",movie:"96",lang:"Tamil",mood:"Sad"},
+  {name:"New York Nagaram",movie:"Sillunu Oru Kaadhal",lang:"Tamil",mood:"Melody"},
+  {name:"Nenjukkul Peidhidum",movie:"Vaaranam Aayiram",lang:"Tamil",mood:"Love"},
+  {name:"Arabic Kuthu",movie:"Beast",lang:"Tamil",mood:"Happy"},
+  {name:"Vaathi Coming",movie:"Master",lang:"Tamil",mood:"Happy"},
+  {name:"Flowers",movie:"Miley Cyrus",lang:"English",mood:"Sad"},
+  {name:"Shape of You",movie:"Ed Sheeran",lang:"English",mood:"Happy"},
+  {name:"Let Her Go",movie:"Passenger",lang:"English",mood:"Breakup"},
+  {name:"Aaromale",movie:"Vinnaithaandi Varuvaayaa",lang:"Tamil",mood:"Melody"}
+];
+
+let selectedMood = "All";
+
+function chooseMood(mood) {
+  selectedMood = mood;
+  document.getElementById("heading").innerText =
+    mood === "All" ? "Popular Songs 🎧" : mood + " Songs 🎵";
+  displaySongs();
+}
+
+function displaySongs() {
+
+  let search = document.getElementById("search").value.toLowerCase();
+  let language = document.getElementById("language").value;
+
+  let filtered = songs.filter(song => {
+    let matchesMood = selectedMood === "All" || song.mood === selectedMood;
+    let matchesLanguage = language === "All" || song.lang === language;
+    let matchesSearch =
+      song.name.toLowerCase().includes(search) ||
+      song.movie.toLowerCase().includes(search);
+
+    return matchesMood && matchesLanguage && matchesSearch;
+  });
+
+  let output = "";
+
+  if(filtered.length === 0) {
+    output = "<p>No songs found 😔 Try another search!</p>";
+  }
+
+  filtered.forEach(song => {
+    output += `
+      <div class="song">
+        <div>
+          <h3>🎵 ${song.name}</h3>
+          <p>${song.movie} | ${song.lang} | ${song.mood}</p>
+        </div>
+        <button onclick="playSong('${song.name.replace(/'/g,"\\'")}')">
+          ▶ Listen
+        </button>
+      </div>
+    `;
+  });
+
+  document.getElementById("songList").innerHTML = output;
+}
+
+function playSong(name) {
+  let url = "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(name + " song");
+  window.open(url, "_blank");
+}
+
+displaySongs();
+
+</script>
+</body>
+</html>
