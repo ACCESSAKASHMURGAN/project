@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhivya Motors | Car Rental</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fa;color:#17243b}
+header{
+background:#101d35;color:white;padding:20px 6%;
+display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:15px
+}
+.logo{font-size:27px;font-weight:bold;color:#f5b942}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+nav a:hover{color:#f5b942}
+.hero{
+background:linear-gradient(#101d35bb,#101d35bb),
+url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400') center/cover;
+color:white;text-align:center;padding:110px 15px
+}
+.hero h1{font-size:48px;color:#f5b942;margin-bottom:15px}
+.hero p{font-size:19px;margin-bottom:25px}
+.btn,button{
+background:#e9a92d;color:#17243b;padding:13px 22px;
+border:0;border-radius:6px;cursor:pointer;
+text-decoration:none;display:inline-block;font-weight:bold
+}
+.btn:hover,button:hover{background:#ffc85b}
+section{padding:55px 6%}
+h2{text-align:center;font-size:32px;margin-bottom:30px}
+.cars{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px
+}
+.card{
+background:white;border-radius:12px;overflow:hidden;
+box-shadow:0 4px 15px #0001;padding-bottom:20px
+}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{margin:15px}
+.card p{margin:10px 15px;color:#667085}
+.price{color:#d18a13;font-size:23px;font-weight:bold;margin:12px 15px}
+.card button{margin-left:15px}
+.features{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;text-align:center
+}
+.feature{background:white;padding:25px;border-radius:10px}
+.feature h3{margin:10px;color:#c38619}
+.booking{
+max-width:700px;margin:auto;background:white;
+padding:28px;border-radius:12px;
+box-shadow:0 4px 15px #0001
+}
+input,select,textarea{
+width:100%;padding:13px;margin:9px 0;
+border:1px solid #d5dce6;border-radius:6px;
+font-size:15px
+}
+label{font-weight:bold}
+.booking button{width:100%;margin-top:15px}
+#estimate{background:#fff4d9;padding:15px;margin-top:15px;border-radius:8px;font-weight:bold}
+.about{text-align:center;line-height:1.9;background:#eaf0f8}
+.contact{text-align:center;line-height:2}
+.contact a{color:#b47b17;text-decoration:none}
+footer{background:#101d35;color:white;text-align:center;padding:30px;line-height:2}
+@media(max-width:600px){
+.hero h1{font-size:34px}
+header{justify-content:center}
+nav{text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚘 DHIVYA MOTORS</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#cars">Our Cars</a>
+<a href="#booking">Book Now</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+<h1>DHIVYA MOTORS</h1>
+<p>Your Journey, Our Responsibility!</p>
+<p>Affordable Car Rental | Comfortable Travel | Best Service</p>
+<a href="#cars" class="btn">Explore Cars</a>
+<a href="#booking" class="btn">Book Your Car</a>
+</div>
+
+<!-- FEATURES -->
+<section>
+<h2>Why Choose Dhivya Motors?</h2>
+<div class="features">
+<div class="feature">
+<h3>🚘 Quality Cars</h3>
+<p>Clean and comfortable vehicles.</p>
+</div>
+<div class="feature">
+<h3>💰 Best Price</h3>
+<p>Affordable rental options.</p>
+</div>
+<div class="feature">
+<h3>📞 Easy Booking</h3>
+<p>Quick booking through WhatsApp.</p>
+</div>
+<div class="feature">
+<h3>🛣️ Comfortable Travel</h3>
+<p>Enjoy your journey with us.</p>
+</div>
+</div>
+</section>
+
+<!-- CARS -->
+<section id="cars">
+<h2>Our Rental Cars 🚗</h2>
+<div class="cars">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600" alt="Sedan car">
+<h3>Sedan Car</h3>
+<p>Comfortable family travel</p>
+<p>AC | 4 + 1 Seats</p>
+<div class="price">₹2,000 / Day</div>
+<button onclick="chooseCar('Sedan Car')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600" alt="SUV car">
+<h3>SUV Car</h3>
+<p>Perfect for family trips</p>
+<p>AC | 6 + 1 Seats</p>
+<div class="price">₹3,000 / Day</div>
+<button onclick="chooseCar('SUV Car')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=600" alt="Premium car">
+<h3>Premium Car</h3>
+<p>Luxury and comfort</p>
+<p>AC | 4 + 1 Seats</p>
+<div class="price">₹3,500 / Day</div>
+<button onclick="chooseCar('Premium Car')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600" alt="Family vehicle">
+<h3>Family Traveller</h3>
+<p>Group and family trips</p>
+<p>AC | 12 + 1 Seats</p>
+<div class="price">₹4,500 / Day</div>
+<button onclick="chooseCar('Family Traveller')">Book Now</button>
+</div>
+
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+<h2>Online Car Rental Booking</h2>
+
+<div class="booking">
+<form id="bookingForm">
+
+<label>Customer Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+
+<label>Mobile Number</label>
+<input id="phone" type="tel" maxlength="10"
+pattern="[0-9]{10}" placeholder="Enter mobile number" required>
+
+<label>Select Your Car</label>
+<select id="car" required>
+<option value="">Choose a car</option>
+<option value="Sedan Car">Sedan Car - ₹2,000/day</option>
+<option value="SUV Car">SUV Car - ₹3,000/day</option>
+<option value="Premium Car">Premium Car - ₹3,500/day</option>
+<option value="Family Traveller">Family Traveller - ₹4,500/day</option>
+</select>
+
+<label>Pickup Date</label>
+<input id="pickup" type="date" required>
+
+<label>Return Date</label>
+<input id="return" type="date" required>
+
+<label>Pickup Time</label>
+<input id="time" type="time" required>
+
+<label>Pickup Location</label>
+<input id="location" type="text" placeholder="Enter pickup location" required>
+
+<label>Destination</label>
+<input id="destination" type="text" placeholder="Enter destination" required>
+
+<label>Travel Type</label>
+<select id="travel" required>
+<option value="">Select travel type</option>
+<option>Local Trip</option>
+<option>Outstation Trip</option>
+<option>Airport Pickup / Drop</option>
+<option>Wedding / Function</option>
+<option>Other</option>
+</select>
+
+<label>Additional Requirements</label>
+<textarea id="notes" rows="3" placeholder="Enter any special requirements"></textarea>
+
+<div id="estimate">Estimated Rental: Select car and dates</div>
+
+<button type="submit">📲 Send Booking Request on WhatsApp</button>
+
+</form>
+<p style="text-align:center;margin-top:15px;color:#777">
+Your booking will be confirmed after Dhivya Motors contacts you.
+</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+<h2>About Dhivya Motors</h2>
+<p>
+Welcome to Dhivya Motors! We provide convenient car rental
+services for family trips, business travel, local journeys
+and outstation travel. Our aim is to make your journey
+comfortable and memorable.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<h2>Contact Dhivya Motors</h2>
+<p>📍 <b>Address:</b></p>
+<p>Vaikaimedu, Perundhurai (PO), Erode, Tamil Nadu.</p>
+
+<p>📞 <b>Contact Numbers:</b></p>
+<p><a href="tel:8939810862">8939810862</a></p>
+<p><a href="tel:9952619359">9952619359</a></p>
+
+<a class="btn" href="https://wa.me/918939810862">
+WhatsApp Booking
+</a>
+
+<a class="btn" href="tel:8939810862">
+Call Now
+</a>
+
+<br><br>
+
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=Vaikaimedu+Perundhurai+Erode+Tamil+Nadu">
+📍 Find Us on Google Maps
+</a>
+</section>
+
+<footer>
+<h2 style="color:#f5b942">DHIVYA MOTORS</h2>
+<p>Your Journey, Our Responsibility!</p>
+<p>Vaikaimedu, Perundhurai (PO), Erode.</p>
+<p>Contact: 8939810862 | 9952619359</p>
+<p>© 2026 Dhivya Motors. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// CAR RENTAL PRICES - EDIT AS NEEDED
+const prices={
+"Sedan Car":2000,
+"SUV Car":3000,
+"Premium Car":3500,
+"Family Traveller":4500
+};
+
+function chooseCar(car){
+document.getElementById("car").value=car;
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+calculate();
+}
+
+// SET MINIMUM DATE
+const today=new Date();
+const minDate=
+today.getFullYear()+"-"+
+String(today.getMonth()+1).padStart(2,"0")+"-"+
+String(today.getDate()).padStart(2,"0");
+
+document.getElementById("pickup").min=minDate;
+document.getElementById("return").min=minDate;
+
+function calculate(){
+let car=document.getElementById("car").value;
+let pickup=document.getElementById("pickup").value;
+let ret=document.getElementById("return").value;
+
+let estimate=document.getElementById("estimate");
+
+if(!car||!pickup||!ret){
+estimate.textContent="Estimated Rental: Select car and dates";
+return;
+}
+
+let start=new Date(pickup+"T00:00:00");
+let end=new Date(ret+"T00:00:00");
+
+let days=Math.ceil((end-start)/86400000);
+
+if(days<1){
+estimate.textContent="Return date must be after pickup date.";
+return;
+}
+
+let total=days*prices[car];
+
+estimate.textContent=
+"Estimated Rental: ₹"+total.toLocaleString("en-IN")+
+" ("+days+" days)";
+}
+
+document.getElementById("car").addEventListener("change",calculate);
+document.getElementById("pickup").addEventListener("change",function(){
+document.getElementById("return").min=this.value;
+calculate();
+});
+document.getElementById("return").addEventListener("change",calculate);
+
+// WHATSAPP BOOKING
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let car=document.getElementById("car").value;
+let pickup=document.getElementById("pickup").value;
+let ret=document.getElementById("return").value;
+let time=document.getElementById("time").value;
+let location=document.getElementById("location").value.trim();
+let destination=document.getElementById("destination").value.trim();
+let travel=document.getElementById("travel").value;
+let notes=document.getElementById("notes").value.trim();
+
+let days=Math.ceil(
+(new Date(ret+"T00:00:00")-new Date(pickup+"T00:00:00"))/86400000
+);
+
+if(!name||!/^[0-9]{10}$/.test(phone)||!car||
+!pickup||!ret||!time||!location||!destination||!travel||
+days<1){
+alert("Please enter valid booking details.");
+return;
+}
+
+let total=days*prices[car];
+
+let message=
+"NEW CAR RENTAL BOOKING - DHIVYA MOTORS\n\n"+
+"Customer: "+name+"\n"+
+"Phone: "+phone+"\n"+
+"Car: "+car+"\n"+
+"Pickup Date: "+pickup+"\n"+
+"Return Date: "+ret+"\n"+
+"Pickup Time: "+time+"\n"+
+"Pickup Location: "+location+"\n"+
+"Destination: "+destination+"\n"+
+"Travel Type: "+travel+"\n"+
+"Duration: "+days+" days\n"+
+"Estimated Rental: Rs."+total+"\n"+
+"Additional Requirements: "+(notes||"None")+"\n\n"+
+"Please confirm my booking.";
+
+window.open(
+"https://wa.me/918939810862?text="+encodeURIComponent(message),
+"_blank"
+);
+});
+
+</script>
+
+</body>
+</html>
